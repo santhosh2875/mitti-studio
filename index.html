@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitti | Clay studio, Jaipur</title>
+  <meta name="description" content="Mitti is a concept clay studio. Throw a pot on a real 3D wheel in your browser, glaze it, fire it and keep it on your shelf.">
+  <meta name="theme-color" content="#f4ecdf">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c25f3a'/%3E%3Cpath d='M10 8h12l-1 4c3 2 4 5 4 8 0 4-4 6-9 6s-9-2-9-6c0-3 1-6 4-8z' fill='%23f4ecdf'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-intro">
+
+  <div class="intro" id="intro" aria-hidden="true">
+    <canvas id="introView"></canvas>
+    <div class="intro-ui">
+      <span class="intro-label" data-w="intro.label"></span>
+      <span class="intro-count"><b id="introCount">0</b><i>%</i></span>
+    </div>
+    <button class="intro-skip" id="introSkip" type="button" data-w="intro.skip"></button>
+  </div>
+
+  <header class="top" id="top" data-tone="light">
+    <a class="logo" href="#hero" aria-label="Mitti, back to the top">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 7h12l-1 4c3 2 4.5 5 4.5 8.5C25.5 24 21 26 16 26s-9.5-2-9.5-6.500C6.500 16 8 13 11 11z" fill="currentColor"/></svg></span>
+      <span class="logo-word"><b data-w="brand"></b><small data-w="sub"></small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="top-right">
+      <button class="sound" id="sound" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundLabel"></span></button>
+      <a class="basket" id="basket" href="#shop" aria-label="Basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.500 10.500H5.500z M8.500 9a3.500 3.500 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg><b id="basketN" hidden>0</b></a>
+      <a class="btn btn-solid top-cta" href="#classes" data-w="cta"></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" data-tone="light">
+      <div class="hero-text">
+        <p class="eyebrow" data-w="hero.eyebrow"></p>
+        <h1 class="hero-title" data-lines="hero.title"></h1>
+        <p class="lead" data-w="hero.text"></p>
+        <div class="hero-cta">
+          <a class="btn btn-solid btn-big" href="#wheel" data-w="hero.cta"></a>
+          <a class="btn btn-line btn-big" href="#classes" data-w="hero.cta2"></a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <canvas id="heroView" aria-label="A clay pot turning on a potter's wheel"></canvas>
+        <dl class="hero-read" id="heroRead"></dl>
+        <div class="hero-forms" id="heroForms" role="tablist" aria-label="Pot forms"></div>
+      </div>
+      <div class="strip" id="heroStrip" aria-hidden="true"></div>
+    </section>
+
+    <section class="story" id="story" data-tone="dark">
+      <div class="story-pin">
+        <canvas id="storyView" aria-hidden="true"></canvas>
+        <div class="story-head">
+          <p class="eyebrow" data-w="story.eyebrow"></p>
+          <h2 data-w="story.title"></h2>
+        </div>
+        <div class="story-no" id="storyNo" aria-hidden="true">01</div>
+        <div class="story-caps" id="storyCaps"></div>
+        <ol class="story-rail" id="storyRail"></ol>
+      </div>
+    </section>
+
+    <section class="wheel" id="wheel" data-tone="light">
+      <div class="sec-head">
+        <p class="eyebrow" data-w="wheel.eyebrow"></p>
+        <h2 data-w="wheel.title"></h2>
+        <p class="lead" data-w="wheel.text"></p>
+      </div>
+      <div class="wheel-grid">
+        <div class="wheel-tools" id="wheelTools" role="toolbar" aria-label="Tools"></div>
+        <div class="wheel-stage" id="wheelStage">
+          <canvas id="wheelView" aria-label="Clay on the wheel. Drag on it to shape it."></canvas>
+          <p class="wheel-hint" id="wheelHint" data-w="wheel.hint"></p>
+          <p class="wheel-msg" id="wheelMsg" role="status"></p>
+          <div class="wheel-stab"><span id="stabLabel"></span><i><b id="stabBar"></b></i></div>
+        </div>
+        <aside class="wheel-side">
+          <dl class="stats" id="wheelStats"></dl>
+          <div class="ctl">
+            <label for="speed"><span data-w="wheel.speed"></span><output id="speedOut"></output></label>
+            <input type="range" id="speed" min="0" max="100" value="60">
+          </div>
+          <div class="ctl ctl-water">
+            <span class="ctl-label" data-w="wheel.waterLabel"></span>
+            <span class="meter"><b id="waterBar"></b></span>
+            <button class="btn btn-line btn-small" id="waterBtn" type="button" data-w="wheel.water"></button>
+          </div>
+          <div class="ctl"><span class="ctl-label" data-w="wheel.clay"></span><div class="chips" id="clayChips"></div></div>
+          <div class="ctl"><span class="ctl-label" data-w="wheel.presetsLabel"></span><div class="chips" id="presetChips"></div></div>
+          <a class="btn btn-solid btn-wide" href="#glaze" data-w="wheel.next"></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="glaze" id="glaze" data-tone="dark">
+      <div class="glaze-grid">
+        <div class="glaze-stage">
+          <canvas id="glazeView" aria-label="Your pot with glaze on it"></canvas>
+          <p class="drag-hint" data-w="glaze.drag"></p>
+        </div>
+        <div class="glaze-panel">
+          <p class="eyebrow" data-w="glaze.eyebrow"></p>
+          <h2 data-w="glaze.title"></h2>
+          <p class="lead" data-w="glaze.text"></p>
+          <div class="ctl"><span class="ctl-label" data-w="glaze.body"></span><div class="swatches" id="glazeSw"></div><p class="glaze-note" id="glazeNote"></p></div>
+          <div class="ctl"><span class="ctl-label" data-w="glaze.rim"></span><div class="swatches small" id="rimSw"></div></div>
+          <div class="ctl"><label for="dip"><span data-w="glaze.dip"></span><output id="dipOut"></output></label><input type="range" id="dip" min="20" max="100" value="85"></div>
+          <div class="ctl"><span class="ctl-label" data-w="glaze.pattern"></span><div class="chips" id="patternChips"></div></div>
+          <a class="btn btn-solid btn-wide" href="#kiln" data-w="glaze.next"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="kiln" id="kiln" data-tone="dark">
+      <div class="sec-head">
+        <p class="eyebrow" data-w="kiln.eyebrow"></p>
+        <h2 data-w="kiln.title"></h2>
+        <p class="lead" data-w="kiln.text"></p>
+      </div>
+      <div class="kiln-grid">
+        <div class="kiln-box" id="kilnBox">
+          <div class="kiln-chamber">
+            <div class="kiln-glow" id="kilnGlow"></div>
+            <canvas id="kilnView" aria-label="Your pot in the kiln"></canvas>
+          </div>
+          <div class="kiln-door" id="kilnDoor"><span class="kiln-peep"></span><span class="kiln-handle"></span></div>
+          <div class="kiln-temp"><b id="kilnTemp">24</b><span>°C</span></div>
+        </div>
+        <div class="kiln-side">
+          <svg class="kiln-chart" id="kilnChart" viewBox="0 0 400 210" role="img" aria-label="Firing curve: temperature over time">
+            <g class="grid" id="kilnGridLines"></g>
+            <path id="kilnGhost" class="ghost" d=""/>
+            <path id="kilnCurve" class="curve" d=""/>
+            <circle id="kilnDot" r="5" cx="0" cy="0"/>
+          </svg>
+          <p class="kiln-phase" id="kilnPhase"></p>
+          <button class="btn btn-fire btn-big" id="fireBtn" type="button"></button>
+          <div class="kiln-result" id="kilnResult" hidden>
+            <table id="kilnTable"></table>
+            <p class="kiln-shrink" data-w="kiln.shrinks"></p>
+            <button class="btn btn-solid btn-wide" id="toShelf" type="button" data-w="kiln.shelf"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shelf" id="shelf" data-tone="light">
+      <div class="sec-head">
+        <p class="eyebrow" data-w="shelf.eyebrow"></p>
+        <h2 data-w="shelf.title"></h2>
+        <p class="lead" data-w="shelf.text"></p>
+      </div>
+      <p class="shelf-empty" id="shelfEmpty" data-w="shelf.empty"></p>
+      <div class="shelf-grid" id="shelfGrid"></div>
+    </section>
+
+    <section class="classes" id="classes" data-tone="light">
+      <div class="sec-head">
+        <p class="eyebrow" data-w="classes.eyebrow"></p>
+        <h2 data-w="classes.title"></h2>
+        <p class="lead" data-w="classes.text"></p>
+      </div>
+      <div class="class-cards" id="classCards"></div>
+      <div class="booking">
+        <div class="cal" id="cal" role="group" aria-label="Pick a slot"></div>
+        <div class="book-side">
+          <p class="book-class" id="bookClass"></p>
+          <p class="book-slot" id="bookSlot"></p>
+          <div class="stepper"><span data-w="classes.people"></span><button type="button" id="lessBtn" aria-label="One fewer">−</button><b id="peopleN">1</b><button type="button" id="moreBtn" aria-label="One more">+</button></div>
+          <p class="book-total"><span data-w="classes.total"></span><b id="bookTotal"></b></p>
+          <button class="btn btn-solid btn-wide" id="bookBtn" type="button" data-w="classes.book"></button>
+          <p class="book-msg" id="bookMsg" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop" id="shop" data-tone="light">
+      <div class="sec-head">
+        <p class="eyebrow" data-w="shop.eyebrow"></p>
+        <h2 data-w="shop.title"></h2>
+        <p class="lead" data-w="shop.text"></p>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+
+    <section class="studio" id="studio" data-tone="dark">
+      <div class="sec-head">
+        <p class="eyebrow" data-w="studio.eyebrow"></p>
+        <h2 data-w="studio.title"></h2>
+        <p class="lead" data-w="studio.text"></p>
+      </div>
+      <div class="mosaic" id="mosaic"></div>
+      <div class="teachers" id="teachers"></div>
+      <div class="strip strip-reviews" id="reviews" aria-hidden="true"></div>
+    </section>
+
+    <section class="more" id="more" data-tone="light">
+      <div class="calc">
+        <p class="eyebrow" data-w="calc.eyebrow"></p>
+        <h2 data-w="calc.title"></h2>
+        <p class="lead" data-w="calc.text"></p>
+        <div class="calc-row">
+          <label><span data-w="calc.h"></span><input type="number" id="calcH" min="1" max="60" step="0.5" value="10" inputmode="decimal"></label>
+          <label><span data-w="calc.w"></span><input type="number" id="calcW" min="1" max="60" step="0.5" value="8" inputmode="decimal"></label>
+        </div>
+        <div class="calc-out">
+          <dl id="calcOut"></dl>
+          <svg class="calc-pic" id="calcPic" viewBox="0 0 200 200" aria-hidden="true">
+            <line x1="10" y1="186" x2="190" y2="186" class="ground"/>
+            <rect id="calcWet" class="wet" rx="10"/>
+            <rect id="calcFired" class="fired" rx="9"/>
+          </svg>
+        </div>
+      </div>
+      <div class="faq" id="faq">
+        <p class="eyebrow" data-w="faq.eyebrow"></p>
+        <h2 data-w="faq.title"></h2>
+        <div id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" data-tone="dark">
+      <div class="visit-grid">
+        <div>
+          <p class="eyebrow" data-w="visit.eyebrow"></p>
+          <h2 data-w="visit.title"></h2>
+          <p class="lead" data-w="visit.text"></p>
+          <p class="visit-where" data-w="address"></p>
+          <table class="hours" id="hours"></table>
+        </div>
+        <form class="visit-form" id="visitForm" novalidate>
+          <label><span data-w="visit.name"></span><input type="text" id="vName" autocomplete="name"></label>
+          <label><span data-w="visit.email"></span><input type="email" id="vEmail" autocomplete="email"></label>
+          <label><span data-w="visit.note"></span><textarea id="vNote" rows="3"></textarea></label>
+          <button class="btn btn-cream btn-wide" type="submit" data-w="visit.send"></button>
+          <p class="visit-msg" id="visitMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" data-tone="dark">
+    <div class="foot-top">
+      <p class="foot-line" data-w="footer.line"></p>
+      <ul class="foot-links" id="footLinks"></ul>
+      <p class="foot-contact"><span data-w="email"></span><span data-w="phone"></span></p>
+    </div>
+    <p class="foot-shout" data-w="footer.shout" aria-hidden="true"></p>
+    <p class="foot-small" data-w="footer.small"></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="g3.js"></script>
+  <script src="clay.js"></script>
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+  <script src="demo-steps.js"></script>
+</body>
+</html>
